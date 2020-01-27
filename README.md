@@ -1,4 +1,4 @@
-#Project Title:: rest-api
+#Project Title:: rest-api which does CRUD operation.
  This is a Spring Boot REST API application for CRUD operation.This project consist of three maven module(Resources,Service and persistence). For maven clean build, please always use **org-Parent** module.If you are using STS/eclipse to run the project, please **run the Application**.java class as spring boot application.Or you can follow the step given in Getting started and installment.
 
 #Prerequisites
