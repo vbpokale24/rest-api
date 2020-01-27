@@ -1,14 +1,12 @@
 package com.org.resources.controller.interfaces;
 
-import java.util.List;
-
 import org.springframework.http.ResponseEntity;
 
-import com.org.service.model.PersonResourceModel;
+import com.org.service.model.PersonModel;
 
 public interface IRetrievePersonDelegate {
 
-	 public ResponseEntity<PersonResourceModel> getPersonById( Integer id);
-	 public ResponseEntity<List<PersonResourceModel>> getAllPerson();
+	 public ResponseEntity<PersonModel> getPersonById( Integer id);
+	 public ResponseEntity<PersonModel> getAllPerson();
 	
 }

@@ -1,11 +1,10 @@
 package com.org.service.business.interfaces;
 
-import java.util.List;
-
-import com.org.service.model.PersonResourceModel;
+import com.org.service.model.PersonModel;
 
 public interface IRetrievePersonService {
 
-	public PersonResourceModel getPersonById( Integer id);
-	 public List<PersonResourceModel> getAllPerson();
+	public PersonModel getPersonById( Integer id);
+	
+	public PersonModel getAllPerson();
 }

@@ -29,7 +29,7 @@ public class BadGatewayException extends AbstractApplicationException {
     public static final String GATEWAY_STATUS = "GATEWAY_STATUS";
     public static final String GATEWAY_ERR_MSG = "GATEWAY_ERR_MSG";
 
-    private static final String MSG_ID = "DE-CUSTOMER-00000001";
+    private static final String MSG_ID = "DE-PERSON-00000001";
 
     public BadGatewayException(final String serviceName, final String gatewayCode, final String gatewayErrMsg,
                                final HttpStatus gatewayStatus, final Throwable cause, final IMessages messages) {

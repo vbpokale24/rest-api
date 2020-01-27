@@ -1,7 +1,5 @@
 package com.org.resources.controller;
 
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.org.resources.controller.interfaces.IRetrievePersonDelegate;
 import com.org.service.business.interfaces.IRetrievePersonService;
-import com.org.service.model.PersonResourceModel;
+import com.org.service.model.PersonModel;
 
 
 @RestController
@@ -24,13 +22,13 @@ public class RetrievePersonDelegate implements IRetrievePersonDelegate{
 	
 	@Override 
 	@RequestMapping( value = "/person/{person_id}", method = RequestMethod.GET)
-    public ResponseEntity<PersonResourceModel> getPersonById(@PathVariable(value="person_id") final Integer person_id) {
-		return new ResponseEntity<PersonResourceModel>(retrievePersonService.getPersonById(person_id), HttpStatus.CREATED);
+    public ResponseEntity<PersonModel> getPersonById(@PathVariable(value="person_id") final Integer person_id) {
+		return new ResponseEntity<PersonModel>(retrievePersonService.getPersonById(person_id), HttpStatus.OK);
 	}
 	
 	@Override 
 	@RequestMapping( value = "/person", method = RequestMethod.GET)
-    public ResponseEntity<List<PersonResourceModel>> getAllPerson() {
-		return new ResponseEntity<List<PersonResourceModel>>(retrievePersonService.getAllPerson(), HttpStatus.CREATED);
+    public ResponseEntity<PersonModel> getAllPerson() {
+		return new ResponseEntity<PersonModel>(retrievePersonService.getAllPerson(), HttpStatus.OK);
 	}
 }

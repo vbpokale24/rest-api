@@ -9,7 +9,7 @@
 	<modules>
 		<module>service</module>
 		<module>persistence</module>
-		<module>resources</module>
+		<module>resources</module>		
 	</modules>
 	<packaging>pom</packaging>
 

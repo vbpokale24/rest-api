@@ -16,10 +16,14 @@ public class BadRequestException extends AbstractApplicationException{
 
 	    private static final long serialVersionUID = 1L;
 
-	    public static final String INVALID_FIELDS = "DE-CUSTOMER-00000035";
-	    private static final String BAD_REQUEST_MSG = "DE-CUSTOMER-00000001";
+	    public static final String INVALID_FIELDS = "DE-PERSON-00000035";
+	    private static final String BAD_REQUEST_MSG = "DE-PERSON-00000001";
 	    
 	    public static final String NO_PERSON_PRESENT = "DE-PERSON-00000404";
+	    
+	    public static final String NO_PERSON_PRESENT_IN_REQUEST = "DE-PERSON-00000405";
+	    
+	    public static final String MORE_THAN_ONE_PERSON_PRESENT_IN_REQUEST = "DE-PERSON-00000406";
 	    
 	    private final String message;
 

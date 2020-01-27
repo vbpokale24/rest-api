@@ -10,7 +10,7 @@ public class JWTUtils {
 
 	public static String SECRET_KEY = "secretKey";
 
-	private static String createJWT(String id, String issuer, String subject, long ttlMillis) {
+	public  static String createJWT(String id, String issuer, String subject, long ttlMillis) {
 		
 		SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.HS256;
 		long nowMillis = System.currentTimeMillis();

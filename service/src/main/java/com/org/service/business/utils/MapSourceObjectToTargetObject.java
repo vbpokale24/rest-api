@@ -20,4 +20,5 @@ public class MapSourceObjectToTargetObject {
 			throw new RuntimeException(ex);
 		}
 	}
+	
 }

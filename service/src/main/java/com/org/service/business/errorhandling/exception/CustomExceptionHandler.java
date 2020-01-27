@@ -24,7 +24,6 @@ public class CustomExceptionHandler {
 			errorResponse.setCode(badGateWayException.getParameters().get("ERROR_CODE").toString());
 			errorResponse.setMessage(badGateWayException.getMessage());
 			HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
-			System.out.println("Before");
 			return new ResponseEntity<>(errorResponse, status);
 		}
 		if (exception instanceof BadRequestException) {
@@ -33,10 +32,15 @@ public class CustomExceptionHandler {
 			errorResponse.setCode(badRequestException.getParameters().get("ERROR_CODE").toString());
 			errorResponse.setMessage(badRequestException.getMessage());
 			HttpStatus status = HttpStatus.NOT_FOUND;
-			System.out.println("Before");
 			return new ResponseEntity<>(errorResponse, status);
 		}
-		System.out.println("End");
+		
+       if (exception instanceof Exception) {
+			errorResponse.setCode("500");
+			errorResponse.setMessage(exception.getMessage());
+			HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
+			return new ResponseEntity<>(errorResponse, status);
+		}
 		return new ResponseEntity<>(errorResponse, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 

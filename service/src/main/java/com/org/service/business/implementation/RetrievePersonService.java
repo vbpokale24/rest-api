@@ -13,6 +13,7 @@ import com.org.service.business.errorhandling.exception.BadRequestException;
 import com.org.service.business.interfaces.IRetrievePersonService;
 import com.org.service.business.utils.MapSourceObjectToTargetObject;
 import com.org.service.interfaces.IMessages;
+import com.org.service.model.PersonModel;
 import com.org.service.model.PersonResourceModel;
 
 @Service
@@ -22,16 +23,20 @@ public class RetrievePersonService implements IRetrievePersonService{
 	private MapSourceObjectToTargetObject mapSourceObjectToTargetObject;
 	
 	@Autowired
-	PersonRepository personRepository;
+	private PersonRepository personRepository;
 	
 	@Autowired
 	private IMessages messages;
 	
 	@Override
-	public PersonResourceModel getPersonById(Integer id) {
+	public PersonModel getPersonById(Integer id) {
 		Optional<Person> person = personRepository.findById(id);
 		if(person.isPresent()){
-			return mapSourceObjectToTargetObject.mapResource(personRepository.findById(id), PersonResourceModel.class);
+			PersonModel personModel = new PersonModel();
+			List<PersonResourceModel> personListResult = new ArrayList<>();
+			personListResult.add(mapSourceObjectToTargetObject.mapResource(person.get(), PersonResourceModel.class));
+			personModel.setPerson(personListResult);
+			return personModel;
 		}else{
 			throw new BadRequestException(BadRequestException.NO_PERSON_PRESENT,null, messages, "");
 		}
@@ -39,12 +44,15 @@ public class RetrievePersonService implements IRetrievePersonService{
 	}
 
 	@Override
-	public List<PersonResourceModel> getAllPerson() {
+	public PersonModel getAllPerson() {
 		Iterable<Person> person = personRepository.findAll();
+		PersonModel personModel = new PersonModel();
 		List<PersonResourceModel> allPersons = new ArrayList<>(); 
-		for (Person t : person) 
-			allPersons.add(mapSourceObjectToTargetObject.mapResource(t, PersonResourceModel.class));
-		return allPersons;
+		for (Person per : person) 
+			allPersons.add(mapSourceObjectToTargetObject.mapResource(per, PersonResourceModel.class));
+		personModel.setPerson(allPersons);
+		return personModel;
+		
 	}
 
 }
